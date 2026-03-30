@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>角度が合わないと見えない絵</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<script type="module"
+  src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+</script>
+</head>
+
+<body>
+
+<header class="site-header">
+
+
+
+  <!-- 中央：タイトル -->
+  <div class="site-title">
+   角度が合わないと見えない絵
+  </div>
+
+  <!-- 右：クリエイターロゴ -->
+  <div class="logo-right">
+    <img src="0-0_logos/20260315_hayashi_logo.svg" alt="hayashi logo">
+  </div>
+
+  <!-- 一番右：info -->
+  <button id="infoBtn" class="info-btn">i</button>
+
+</header>
+
+<model-viewer 
+  id="viewer"
+  src="20260330_img_frame.glb"
+  camera-controls
+  tone-mapping="neutral"
+  shadow-intensity="1"
+  camera-orbit="40deg 50deg 500m"
+  min-camera-orbit="auto auto auto"
+  max-camera-orbit="auto auto auto">
+</model-viewer>
+
+<div class="menu">
+
+
+  <a>
+    <button class="main-feature">角度が合わないと見えない絵</button>
+  </a>
+
+<!-- 左上info内部 -->
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h2>角度が合わないと見えない絵</h2>
+    <p>
+      スワイプでモデル回転、二本指で拡大縮小<br>
+      左クリック＋ドラッグで回転<br>
+      マウスホイールで拡大縮小<br><br>
+      デモ版です。<br>
+      2026ハヤシ
+    </p>
+  </div>
+</div>
+
+<script>
+const modal = document.getElementById('modal');
+const infoBtn = document.getElementById('infoBtn');
+
+infoBtn.addEventListener('click', ()=>{
+  modal.style.display = 'flex';
+});
+
+modal.addEventListener('click', (e)=>{
+  if(e.target === modal){
+    modal.style.display = 'none';
+  }
+});
+</script>
+
+<footer class="site-footer">
+
+  <div class="footer-links">
+    <a href="https://www.mejiro.ac.jp/">目白大学</a>
+  </div>
+
+  <div class="footer-copy">
+    2026 ハヤシが作りました .
+  </div>
+
+</footer>
+
+</body>
+</html>
